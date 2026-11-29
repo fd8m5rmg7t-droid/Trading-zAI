@@ -25,3 +25,6 @@ Số liệu: nến 1 (18:30) O4682.09 H4682.26 L4674.46 C4678.86 – bộ máy n
 Nến 2 (18:45) H4680.54 L4676.44 C4677.63 – KHÔNG đạt định nghĩa POI (nến 3 đóng cửa 4696.97 ngoài high–low).
 FVG = high nến 2 → low nến 4 = **4680.54–4692.27** (nằm trọn trong discount, 50% = 4695.82). Nến 10 râu xuống 4690.16 → chạm FVG.
 **Đã xác nhận 29/11:** POI là **nến 1**; **có mua ở FVG** (nến 10); quy tắc khoá sóng sửa theo **cách (a)**: đáy nông chỉ là thanh khoản, giá về POI/FVG trong discount vẫn mua.
+
+## song-2026-026-vung-vao-lenh.png (29/11/2026)
+Người dùng khoanh "vùng vào lệnh" ở **chân râu nến 11** (nến tạo/xác nhận đáy, low 4695.95): "chỉnh vùng vào lệnh là chân dâu nến của cây nến tạo đáy".

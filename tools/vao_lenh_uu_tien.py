@@ -120,7 +120,7 @@ def _info(rec, tr):
         rec["vung_tren"] = rec["vung_duoi"] = ""
 
 
-def run(bars, side, spread=0.3, hard_buf=3.0, diag=None, khoa=None, khoa_song=False):
+def run(bars, side, spread=0.3, hard_buf=3.0, diag=None, khoa=None, khoa_song=False, diem_vao="chan_rau"):
     D = diag if diag is not None else {}
     inc = lambda key: D.__setitem__(key, D.get(key, 0) + 1)
     ctx, liqs = analyze_daily_full(bars, inverted=(side == "SELL"))
@@ -223,7 +223,11 @@ def run(bars, side, spread=0.3, hard_buf=3.0, diag=None, khoa=None, khoa_song=Fa
                 setup["low_j"] = j
             if j > setup["touch_j"] and b.c > bars[j - 1].h:
                 lo = bars[setup["low_j"]]
-                entry = (min(lo.o, lo.c) + lo.l) / 2
+                if diem_vao == "chan_rau" and j != setup["low_j"]:
+                    # 29/11/2026: điểm vào = CHÂN RÂU (low) của cây nến tạo đáy (nến xác nhận đáy theo cách 1)
+                    entry = b.l
+                else:                                # cách cũ: 1/2 râu dưới của nến có điểm thấp nhất
+                    entry = (min(lo.o, lo.c) + lo.l) / 2
                 if entry > lo.l:
                     setup.update(state="pending", entry=entry, low=lo.l, hard=lo.l - hard_buf, conf_j=j, kind=z.kind)
                     inc("3_dat_lenh_" + z.kind)
@@ -262,13 +266,15 @@ def main():
     ap.add_argument("--khung", default="M1", choices=["M1", "M5", "M15"])
     ap.add_argument("--spread", type=float, default=0.3)
     ap.add_argument("--out")
+    ap.add_argument("--diem-vao", default="chan_rau", choices=["chan_rau", "nua_rau"],
+                    help="chan_rau: low của nến tạo (xác nhận) đáy; nua_rau: 1/2 râu dưới nến thấp nhất (cách cũ)")
     a = ap.parse_args()
     bars = [eng.Bar(b.t[:16], b.o, b.h, b.l, b.c) for b in eng.load_csv(a.csv_nen)]
     if a.khung != "M1" and len(bars) > 2 and bars[1].t[-2:] != "15" and bars[1].t[-2:] != "00":
         bars = bt.resample(bars, 5 if a.khung == "M5" else 15)
     diag = {}; trades = []
     for side, A in (("BUY", bars), ("SELL", bt.neg(bars))):
-        trades += run(A, side, a.spread, diag=diag)
+        trades += run(A, side, a.spread, diag=diag, diem_vao=a.diem_vao)
     trades.sort(key=lambda t: t["t_in"])
     print("Phễu:", ", ".join(f"{k}={v}" for k, v in sorted(diag.items())))
     print(bt.stats(trades))

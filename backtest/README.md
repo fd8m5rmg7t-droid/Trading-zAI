@@ -223,3 +223,12 @@ Khi pha hồi từ đỉnh đã tạo đáy (cách 1) mà chưa chạm 50% → k
 ## Lần 20 – bỏ khoá sóng, chọn cách (a) (người dùng 29/11): đáy nông chỉ là thanh khoản, về POI/FVG trong discount vẫn mua
 Kết quả trùng Lần 18 (M15: 2025 68 lệnh +62.2R; 2026 69 lệnh +13.3R). Sóng 2026 #26 (24/04/2026): lệnh FVG vào 21:15 ở 4694.40,
 SL cứng 4687.16, TP1 4717.20 → TP2, **+3.43R** – đúng như người dùng chỉ. (`khoa_song=True` để chạy lại kiểu Lần 19.)
+
+## Lần 21 – điểm vào = chân râu (low) của nến tạo đáy thay cho 1/2 râu nến thấp nhất (người dùng 29/11)
+| Khung | Năm | Lệnh | Thắng/Thua/Hòa | Tổng (0.3) | Sụt giảm | Bỏ 3 lệnh lãi lớn nhất | Chi phí 1.0 | Lần 20 (1/2 râu) |
+|---|---|---|---|---|---|---|---|---|
+| M1 | 2025 | 1006 | 110/859/37 | −7.3R | −33.4R | −29.5R | −194.8R | +83.3R |
+| M1 | 2026 | 804 | 71/629/104 | +11.1R | −36.4R | −32.0R | −117.3R | +72.0R |
+| M15 | 2025 | 94 | 21/50/23 | +55.4R | −4.8R | +30.1R | +42.9R | +62.2R |
+| M15 | 2026 | 85 | 10/39/36 | +7.9R | −7.9R | −14.0R | +0.4R | +13.3R |
+- Điểm vào cao hơn → khớp nhiều lệnh hơn (M15 +26/+16 lệnh) nhưng rủi ro mỗi lệnh lớn hơn, nhiều lệnh hòa → tổng R giảm. Chạy cách cũ: `--diem-vao nua_rau`.

@@ -259,7 +259,8 @@ Ví dụ chart thật: `examples/01-dinh-day-xauusd-h4.jpg`
 **Vào lệnh tại POI (đã xác nhận, xem `examples/26-vao-lenh-poi.png`):**
 - **POI chỉ là vùng QUAN SÁT.** Giá về POI chưa phải là vào lệnh; phải đợi xem giá **phản ứng** ở POI thế nào.
 - **Lệnh BUY:** đợi giá **hình thành cây nến tạo đáy ở vùng POI** xong (cách hiểu của Claude: đáy được xác nhận theo quy tắc mục 2) rồi mới tính đến việc vào lệnh. Lệnh SELL: ngược lại, đợi tạo đỉnh.
-- **Điểm vào lệnh:** ở vùng râu nến của **cây nến có điểm thấp nhất** (BUY) / cao nhất (SELL). **Điểm vào = 1/2 râu nến** của cây nến đó.
+- ~~**Điểm vào lệnh:** ở vùng râu nến của **cây nến có điểm thấp nhất** (BUY) / cao nhất (SELL). **Điểm vào = 1/2 râu nến** của cây nến đó.~~
+- **Điểm vào lệnh – SỬA 2026-11-29 (người dùng yêu cầu, `examples/nguoi-dung-ve/song-2026-026-vung-vao-lenh.png`; cách hiểu chờ xác nhận):** điểm vào = **chân râu (low) của cây nến tạo đáy**, tức nến xác nhận đáy theo cách 1 (BUY); SELL: đỉnh râu (high) của nến tạo đỉnh. Ví dụ 24/04/2026: nến 11 (21:00) low **4695.95** (cách cũ: 1/2 râu nến 10 = 4694.40). Áp dụng cho POI/FVG/bình thường; kiểu QUÉT giữ nguyên. Nếu nến tạo đáy cũng chính là nến thấp nhất → tạm dùng cách cũ (chưa được dạy). SL không đổi.
 
 **Chưa chốt:**
 - **"1/2 râu"** = điểm giữa của **râu phía điểm thấp nhất** (từ mép thân xuống đến low) khi BUY; râu trên khi SELL (đã xác nhận).
