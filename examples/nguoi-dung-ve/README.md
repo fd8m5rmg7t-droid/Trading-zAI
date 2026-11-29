@@ -28,3 +28,10 @@ FVG = high nến 2 → low nến 4 = **4680.54–4692.27** (nằm trọn trong d
 
 ## song-2026-026-vung-vao-lenh.png (29/11/2026)
 Người dùng khoanh "vùng vào lệnh" ở **chân râu nến 11** (nến tạo/xác nhận đáy, low 4695.95): "chỉnh vùng vào lệnh là chân dâu nến của cây nến tạo đáy".
+
+## song-2026-046-poi-fvg.png (29/11/2026) – sóng đẩy 2026 #46 (30/06/2026, M15, SELL)
+Người dùng đánh dấu: **POI = nến 4** (08:00, H4014.95 L4003.05 – râu dưới dài hơn thân, nến 5 đóng trong high–low; bộ máy cũng nhận là POI),
+**FVG ở nến 6** (= low nến 5 → high nến 7: **3993.63–4003.62**), **vào lệnh ở nến 23** (mũi tên chỉ râu trên nến 23, high 3991.10).
+Số liệu: nến 22 (12:30) lên 3997.83 chạm FVG, chưa chạm POI. Nến 23 đóng 3985.29 – KHÔNG đóng dưới low nến 22 (3982.22) → theo cách 1
+chưa tạo đỉnh; đỉnh chỉ xác nhận ở nến 26 (13:30, giờ cấm quanh mở phiên London). Sau đó 14:15–14:30 giá tăng mạnh lên 4033.8 (qua mốc cấu trúc).
+Đang hỏi người dùng: "nến tạo đỉnh" là nến nào (chưa xác nhận).
