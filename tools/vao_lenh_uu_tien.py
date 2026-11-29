@@ -21,8 +21,8 @@ Chỉ dùng một khung (M1/M1 hoặc M15/M15). Ví dụ xu hướng tăng (SELL
         có điểm thấp nhất. POI/FVG: nến chạm lần đầu đóng cửa dưới đáy vùng → vùng hết hiệu lực.
       - Huỷ lệnh chờ: giá chạm đỉnh T trước khi khớp; nến đóng cửa dưới điểm thấp nhất; khớp trong giờ cấm.
         (KHÔNG huỷ khi giá tạo đỉnh cách 1 trước khi khớp – đã bỏ 24/11.)
-  * Pha hồi từ đỉnh đã tạo đáy (cách 1) mà chưa chạm 50% (đáy nông = thanh khoản, trường hợp B4/C2) → sóng đó
-    KHÔNG BUY, phải đợi thân nến phá đỉnh (sóng mới) – người dùng xác nhận 24/11.
+  * Đáy nông (pha hồi tạo đáy cách 1 chưa chạm 50%, B4/C2) chỉ là thanh khoản, không khai thác; giá về POI/FVG trong
+    discount vẫn MUA (cách (a), người dùng chọn 29/11 – thay quy tắc khoá sóng 24/11).
   * Mỗi vùng dùng một lần. Lệnh ở vùng trên bị DỪNG LỖ → được vào tiếp ở vùng dưới; lệnh hòa vốn / chốt lời → hết sóng.
   * Quản lý lệnh giống trước (SL theo đóng cửa + SL cứng, TP1 tại T, dời SL về điểm vào, TP2 khi tạo đỉnh mới).
 """
@@ -120,7 +120,7 @@ def _info(rec, tr):
         rec["vung_tren"] = rec["vung_duoi"] = ""
 
 
-def run(bars, side, spread=0.3, hard_buf=3.0, diag=None, khoa=None):
+def run(bars, side, spread=0.3, hard_buf=3.0, diag=None, khoa=None, khoa_song=False):
     D = diag if diag is not None else {}
     inc = lambda key: D.__setitem__(key, D.get(key, 0) + 1)
     ctx, liqs = analyze_daily_full(bars, inverted=(side == "SELL"))
@@ -152,7 +152,9 @@ def run(bars, side, spread=0.3, hard_buf=3.0, diag=None, khoa=None):
                             khoa.append({"side": side, "Bi": B.i, "Bp": B.price, "Ti": T.i, "Tp": T.price, "mid": wave["mid"],
                                          "lo_i": wave["lo_i"], "lo": wave["lo"], "j": q})
                 wave["q"] += 1
-            if wave["khoa"] and trade is None:
+            # 29/11/2026 người dùng chọn cách (a): đáy nông chỉ là thanh khoản (bỏ, không khai thác), giá về POI/FVG
+            # trong discount vẫn MUA → mặc định KHÔNG khoá sóng nữa (khoa_song=True để chạy lại kiểu Lần 19).
+            if khoa_song and wave["khoa"] and trade is None:
                 wave["done"] = True
         elif trade is None:
             wave = None; setup = None

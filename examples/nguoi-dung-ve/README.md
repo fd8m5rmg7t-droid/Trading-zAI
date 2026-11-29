@@ -24,4 +24,4 @@ Người dùng đánh dấu: **POI** ở khoảng nến 2 (khoanh tròn), **FVG*
 Số liệu: nến 1 (18:30) O4682.09 H4682.26 L4674.46 C4678.86 – bộ máy nhận là POI (râu dưới dài hơn thân, nến 2 đóng trong high–low).
 Nến 2 (18:45) H4680.54 L4676.44 C4677.63 – KHÔNG đạt định nghĩa POI (nến 3 đóng cửa 4696.97 ngoài high–low).
 FVG = high nến 2 → low nến 4 = **4680.54–4692.27** (nằm trọn trong discount, 50% = 4695.82). Nến 10 râu xuống 4690.16 → chạm FVG.
-Sóng này bị khoá theo quy tắc B4/C2 (đáy nông 4702.73 ở nến 6, xác nhận nến 7) → bộ máy KHÔNG vào. Đang hỏi người dùng (chưa xác nhận).
+**Đã xác nhận 29/11:** POI là **nến 1**; **có mua ở FVG** (nến 10); quy tắc khoá sóng sửa theo **cách (a)**: đáy nông chỉ là thanh khoản, giá về POI/FVG trong discount vẫn mua.

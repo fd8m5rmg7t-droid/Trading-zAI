@@ -219,3 +219,7 @@ Khi pha hồi từ đỉnh đã tạo đáy (cách 1) mà chưa chạm 50% → k
 |---|---|---|---|---|
 | 2025 | 377 | 102 | 209 | 66 |
 | 2026 | 311 | 77 | 179 | 55 |
+
+## Lần 20 – bỏ khoá sóng, chọn cách (a) (người dùng 29/11): đáy nông chỉ là thanh khoản, về POI/FVG trong discount vẫn mua
+Kết quả trùng Lần 18 (M15: 2025 68 lệnh +62.2R; 2026 69 lệnh +13.3R). Sóng 2026 #26 (24/04/2026): lệnh FVG vào 21:15 ở 4694.40,
+SL cứng 4687.16, TP1 4717.20 → TP2, **+3.43R** – đúng như người dùng chỉ. (`khoa_song=True` để chạy lại kiểu Lần 19.)
