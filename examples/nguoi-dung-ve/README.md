@@ -34,4 +34,4 @@ Người dùng đánh dấu: **POI = nến 4** (08:00, H4014.95 L4003.05 – râ
 **FVG ở nến 6** (= low nến 5 → high nến 7: **3993.63–4003.62**), **vào lệnh ở nến 23** (mũi tên chỉ râu trên nến 23, high 3991.10).
 Số liệu: nến 22 (12:30) lên 3997.83 chạm FVG, chưa chạm POI. Nến 23 đóng 3985.29 – KHÔNG đóng dưới low nến 22 (3982.22) → theo cách 1
 chưa tạo đỉnh; đỉnh chỉ xác nhận ở nến 26 (13:30, giờ cấm quanh mở phiên London). Sau đó 14:15–14:30 giá tăng mạnh lên 4033.8 (qua mốc cấu trúc).
-Đang hỏi người dùng: "nến tạo đỉnh" là nến nào (chưa xác nhận).
+**Người dùng xác nhận 29/11:** điểm vào ở nến 23 là **đánh dấu nhầm** → giữ quy tắc cách 1 (đỉnh xác nhận ở nến 26). POI nến 4 và FVG 3993.63–4003.62 giữ nguyên.
