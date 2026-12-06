@@ -277,7 +277,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv-nen", required=True, help="file nến (M1 hoặc M15), dùng cho cả xu hướng lẫn vào lệnh")
     ap.add_argument("--khung", default="M1", choices=["M1", "M5", "M15"])
-    ap.add_argument("--spread", type=float, default=0.3)
+    ap.add_argument("--spread", type=float, default=0.3, help="chi phí mỗi lệnh, tính bằng giá (hoặc bằng pip nếu có --pip)")
+    ap.add_argument("--pip", type=float, default=None,
+                    help="cặp tiền: giá trị 1 pip (EURUSD 0.0001, USDJPY 0.01). SL cứng = 3 pip, --spread tính bằng pip. Bỏ trống = vàng (3 giá)")
     ap.add_argument("--out")
     ap.add_argument("--khong-loc-ngay", action="store_true", help="tắt lọc xu hướng theo nến ngày (hôm qua so với hôm kia)")
     ap.add_argument("--diem-vao", default="chan_rau", choices=["chan_rau", "nua_rau"],
@@ -288,7 +290,8 @@ def main():
         bars = bt.resample(bars, 5 if a.khung == "M5" else 15)
     diag = {}; trades = []
     for side, A in (("BUY", bars), ("SELL", bt.neg(bars))):
-        trades += run(A, side, a.spread, diag=diag, diem_vao=a.diem_vao, loc_ngay=not a.khong_loc_ngay)
+        trades += run(A, side, a.spread * (a.pip or 1), hard_buf=3 * (a.pip or 1), diag=diag, diem_vao=a.diem_vao,
+                      loc_ngay=not a.khong_loc_ngay)
     trades.sort(key=lambda t: t["t_in"])
     print("Phễu:", ", ".join(f"{k}={v}" for k, v in sorted(diag.items())))
     print(bt.stats(trades))

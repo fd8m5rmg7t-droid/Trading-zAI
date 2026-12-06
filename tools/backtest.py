@@ -92,14 +92,26 @@ def resample(bars, minutes, anchor="ny17"):
 
 
 # ----------------------------------------------------------------------------- tìm xu hướng lại mỗi ngày
+def _ngay_gd(t):
+    """Ngày giao dịch theo mốc chốt ngày forex 17:00 New York (= 04:00 VN mùa hè Mỹ, 05:00 VN mùa đông)."""
+    us_summer = _nth_sunday(t.year, 3, 2) <= t.date() < _nth_sunday(t.year, 11, 1)
+    return (t - dt.timedelta(hours=4 if us_summer else 5)).date()
+
+
 def day_starts(bars, gap_min=30):
-    """Chỉ số nến đầu tiên của mỗi ngày giao dịch (sau khoảng nghỉ cuối ngày ≥ gap_min phút)."""
-    out = [0]
-    for i in range(1, len(bars)):
-        t0 = dt.datetime.strptime(bars[i - 1].t, "%Y-%m-%d %H:%M"); t1 = dt.datetime.strptime(bars[i].t, "%Y-%m-%d %H:%M")
-        if (t1 - t0).total_seconds() / 60 >= gap_min:
-            out.append(i)
-    return out
+    """Chỉ số nến đầu tiên của mỗi ngày giao dịch: sau khoảng nghỉ cuối ngày ≥ gap_min phút (vàng),
+    HOẶC khi qua mốc chốt ngày 17:00 New York (cặp tiền giao dịch liên tục, không có khoảng nghỉ – sửa 06/12/2026)."""
+    T = [dt.datetime.strptime(b.t, "%Y-%m-%d %H:%M") for b in bars]
+    out = [0] + [i for i in range(1, len(bars)) if (T[i] - T[i - 1]).total_seconds() / 60 >= gap_min]
+    so_ngay = max(1, (T[-1] - T[0]).days * 5 / 7) if len(T) > 1 else 1
+    if len(out) >= 0.7 * so_ngay:                  # có khoảng nghỉ cuối ngày (vàng) → giữ nguyên cách cũ
+        return out
+    out = [0] + [i for i in range(1, len(bars)) if _ngay_gd(T[i]) != _ngay_gd(T[i - 1])
+                 or (T[i] - T[i - 1]).total_seconds() / 60 >= gap_min]
+    # gộp đoạn quá ngắn (< 1 giờ, ví dụ vài nến lẻ cuối tuần) vào ngày liền trước
+    ends = out[1:] + [len(bars)]
+    keep = [0] + [a for a, b in zip(out[1:], ends[1:]) if (T[b - 1] - T[a]).total_seconds() / 60 >= 60]
+    return keep
 
 
 def analyze_daily(bars, start_rule=None, inverted=False):

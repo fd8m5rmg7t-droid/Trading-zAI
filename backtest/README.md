@@ -243,3 +243,18 @@ SL cứng 4687.16, TP1 4717.20 → TP2, **+3.43R** – đúng như người dùn
 | M15 | 2025 | 25 | 7/10/8 | +19.2R | −2.6R | +1.7R | +16.1R | +11.5R (17) | +55.4R (94) |
 | M15 | 2026 | 19 | 1/11/7 | −0.9R | −8.3R | −10.5R | −2.3R | +2.0R (14) | +7.9R (85) |
 - Khoảng 51% số ngày là sideway (không giao dịch); số lệnh M15 còn ~1/4. Mẫu quá nhỏ (19–25 lệnh/năm) để kết luận.
+
+## Lần 23 – thêm cặp tiền EURUSD, GBPUSD, USDJPY (M15, 2025 – 11/2026; dữ liệu HistData trên Drive "TradingData - Forex M1 (histdata)")
+SL cứng = 3 pip; chi phí 0.5 pip/lệnh (cột "1.0" = 1 pip). Sửa `backtest.day_starts`: cặp tiền không có khoảng nghỉ cuối ngày
+→ tách ngày theo mốc 17:00 New York (trước đó cả tuần bị coi là một ngày; vàng không đổi).
+
+| Cặp | Năm | Có lọc nến ngày: lệnh, T/T/H | Tổng | Sụt giảm | Bỏ 3 lớn nhất | Chi phí 1 pip | Không lọc: lệnh | Tổng | Bỏ 3 lớn nhất | Chi phí 1 pip |
+|---|---|---|---|---|---|---|---|---|---|---|
+| EURUSD | 2025 | 24, 2/15/7 | −6.1R | −6.1R | −7.4R | −7.7R | 100 | −1.3R | −19.7R | −9.0R |
+| EURUSD | 2026 | 14, 3/10/1 | +4.2R | −2.0R | −4.2R | +2.9R | 80 | +13.8R | −1.4R | +6.9R |
+| GBPUSD | 2025 | 27, 1/20/6 | −4.1R | −7.6R | −7.7R | −6.1R | 92 | +10.2R | −21.9R | +3.2R |
+| GBPUSD | 2026 | 26, 3/18/5 | −5.3R | −8.8R | −10.1R | −7.3R | 89 | +6.9R | −13.3R | −0.3R |
+| USDJPY | 2025 | 13, 3/6/4 | +11.5R | −3.4R | −4.6R | +10.8R | 74 | +44.6R | +5.9R | +40.1R |
+| USDJPY | 2026 | 18, 3/13/2 | −2.8R | −5.1R | −8.2R | −4.2R | 74 | −13.0R | −20.5R | −18.4R |
+- Có lọc nến ngày: 122 lệnh, tổng −2.6R. Không lọc: 509 lệnh, tổng +61.2R nhưng gần như toàn bộ đến từ vài lệnh rất lớn
+  (bỏ 3 lệnh lãi lớn nhất mỗi cặp/năm thì 5/6 trường hợp âm).
