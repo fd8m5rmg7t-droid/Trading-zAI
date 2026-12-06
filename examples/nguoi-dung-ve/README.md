@@ -49,3 +49,9 @@ Người dùng tự vẽ xu hướng ngày 16/06/2026 (XAUUSD M15) trên biểu 
 So với bộ máy: đỉnh/đáy KHỚP gần như hoàn toàn (B2, T7, B10, T13, B17, T24, B33, T45, B46, T53, B55, T60; lệch 1 nến do vẽ tay).
 Bộ máy xác nhận TĂNG ở nến 20, giữ TĂNG cả ngày; sóng cuối 33→60 (50% = 4334), hồi về 4313.0 ở nến 67 (râu quét đáy 33 = 4313.1, thân không đóng dưới).
 Bộ máy không có lệnh: đáy xác nhận ở nến 72, điểm vào = chân râu nến 72 (4321.8), giá không quay lại khớp.
+
+## ngay-2026-06-16-xu-huong-2.png (06/12/2026) – người dùng vẽ lại nhanh để xác nhận xu hướng
+- Xu hướng TĂNG cả ngày, zigzag như hình 1.
+- Ghi chú "Liquidity" chỉ vào đáy 46 và đáy 55: hai đáy nông (pha hồi chưa tới 50%) = thanh khoản, không phải đáy cấu trúc.
+- Ghi chú "Hồi về lại thì lại order flow còn thiếu" ở nhịp giảm 61→67: giá hồi về vùng discount của order flow thiếu để hoàn thành nó.
+→ Khớp với bộ máy (mốc cấu trúc giữ ở đáy 33, đáy 46/55 là thanh khoản, 50% = 4334, giá hồi về 4313).
