@@ -258,3 +258,17 @@ SL cứng = 3 pip; chi phí 0.5 pip/lệnh (cột "1.0" = 1 pip). Sửa `backtes
 | USDJPY | 2026 | 18, 3/13/2 | −2.8R | −5.1R | −8.2R | −4.2R | 74 | −13.0R | −20.5R | −18.4R |
 - Có lọc nến ngày: 122 lệnh, tổng −2.6R. Không lọc: 509 lệnh, tổng +61.2R nhưng gần như toàn bộ đến từ vài lệnh rất lớn
   (bỏ 3 lệnh lãi lớn nhất mỗi cặp/năm thì 5/6 trường hợp âm).
+
+## Lần 24 – phân tích lãi/lỗ đến từ đâu (M15, không lọc ngày, vàng + 3 cặp tiền, 2025–2026: 688 lệnh, +124.3R)
+| Nhóm | Lệnh | Tổng | TB/lệnh |
+|---|---|---|---|
+| Kiểu vào: POI | 78 | +30.0R | +0.38R |
+| Kiểu vào: quét thanh khoản | 40 | +12.0R | +0.30R |
+| Kiểu vào: bình thường (50%) | 347 | +72.6R | +0.21R |
+| Kiểu vào: FVG | 222 | +10.8R | **+0.05R** |
+| Thoát: TP2 | 90 | +364.8R | +4.05R |
+| Thoát: hòa vốn (327 lệnh do "đỉnh thấp hơn trước TP1") | 349 | +2.4R | 0 |
+| Thoát: SL cứng | 185 | **−199.3R** | −1.08R |
+| Thoát: SL đóng cửa qua điểm thấp nhất | 64 | −43.6R | −0.68R |
+- Thử bỏ quy tắc "đỉnh thấp hơn trước TP1 → dời SL về điểm vào" (`--khong-be-dinh-thap`, chỉ để thử): tổng +82.6R (bỏ 3 lớn nhất −120.3R)
+  so với +124.3R (−54.7R) khi giữ → **quy tắc của người dùng tốt hơn, giữ nguyên**.

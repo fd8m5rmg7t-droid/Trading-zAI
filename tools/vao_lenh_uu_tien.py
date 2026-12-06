@@ -120,7 +120,7 @@ def _info(rec, tr):
         rec["vung_tren"] = rec["vung_duoi"] = ""
 
 
-def run(bars, side, spread=0.3, hard_buf=3.0, diag=None, khoa=None, khoa_song=False, diem_vao="chan_rau", loc_ngay=True):
+def run(bars, side, spread=0.3, hard_buf=3.0, diag=None, khoa=None, khoa_song=False, diem_vao="chan_rau", loc_ngay=True, be_dinh_thap=True):
     D = diag if diag is not None else {}
     inc = lambda key: D.__setitem__(key, D.get(key, 0) + 1)
     ctx, liqs = analyze_daily_full(bars, inverted=(side == "SELL"))
@@ -177,7 +177,7 @@ def run(bars, side, spread=0.3, hard_buf=3.0, diag=None, khoa=None, khoa_song=Fa
                     trade["broke"] = True
                 elif trade["broke"] and trade["tp1"] and b.c < bars[j - 1].l:
                     bt._close(trade, b.c, b.t, "TP2 (đỉnh/đáy mới)", trades, None)
-                elif not trade["tp1"] and not trade["be"] and j > trade["j_in"] and b.c < bars[j - 1].l:
+                elif be_dinh_thap and not trade["tp1"] and not trade["be"] and j > trade["j_in"] and b.c < bars[j - 1].l:
                     trade["be"] = True; trade["notes"].append(f"{b.t} đỉnh thấp hơn → SL về điểm vào")
             if trade["done"]:
                 trades[-1]["kieu"] = trade["kind"]
@@ -281,6 +281,8 @@ def main():
     ap.add_argument("--pip", type=float, default=None,
                     help="cặp tiền: giá trị 1 pip (EURUSD 0.0001, USDJPY 0.01). SL cứng = 3 pip, --spread tính bằng pip. Bỏ trống = vàng (3 giá)")
     ap.add_argument("--out")
+    ap.add_argument("--khong-be-dinh-thap", action="store_true",
+                    help="THỬ NGHIỆM: không dời SL về điểm vào khi tạo đỉnh thấp hơn trước TP1 (quy tắc người dùng vẫn là CÓ dời)")
     ap.add_argument("--khong-loc-ngay", action="store_true", help="tắt lọc xu hướng theo nến ngày (hôm qua so với hôm kia)")
     ap.add_argument("--diem-vao", default="chan_rau", choices=["chan_rau", "nua_rau"],
                     help="chan_rau: low của nến tạo (xác nhận) đáy; nua_rau: 1/2 râu dưới nến thấp nhất (cách cũ)")
@@ -291,7 +293,7 @@ def main():
     diag = {}; trades = []
     for side, A in (("BUY", bars), ("SELL", bt.neg(bars))):
         trades += run(A, side, a.spread * (a.pip or 1), hard_buf=3 * (a.pip or 1), diag=diag, diem_vao=a.diem_vao,
-                      loc_ngay=not a.khong_loc_ngay)
+                      loc_ngay=not a.khong_loc_ngay, be_dinh_thap=not a.khong_be_dinh_thap)
     trades.sort(key=lambda t: t["t_in"])
     print("Phễu:", ", ".join(f"{k}={v}" for k, v in sorted(diag.items())))
     print(bt.stats(trades))
