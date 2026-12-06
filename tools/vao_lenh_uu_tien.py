@@ -120,10 +120,21 @@ def _info(rec, tr):
         rec["vung_tren"] = rec["vung_duoi"] = ""
 
 
-def run(bars, side, spread=0.3, hard_buf=3.0, diag=None, khoa=None, khoa_song=False, diem_vao="chan_rau"):
+def run(bars, side, spread=0.3, hard_buf=3.0, diag=None, khoa=None, khoa_song=False, diem_vao="chan_rau", loc_ngay=True):
     D = diag if diag is not None else {}
     inc = lambda key: D.__setitem__(key, D.get(key, 0) + 1)
     ctx, liqs = analyze_daily_full(bars, inverted=(side == "SELL"))
+    # Lọc theo NẾN NGÀY (người dùng xác nhận 06/12/2026): đóng cửa hôm qua > đỉnh hôm kia → TĂNG (chỉ BUY);
+    # < đáy hôm kia → GIẢM (chỉ SELL); nằm trong râu hôm kia → SIDEWAY, không giao dịch cả ngày.
+    # (Dữ liệu SELL đã đảo dấu nên cùng một điều kiện "đóng cửa > đỉnh" cho cả hai chiều.)
+    cho_phep = [True] * len(bars)
+    if loc_ngay:
+        st = bt.day_starts(bars) + [len(bars)]
+        ND = [(max(x.h for x in bars[a:b]), min(x.l for x in bars[a:b]), bars[b - 1].c) for a, b in zip(st, st[1:])]
+        for k, (a, b) in enumerate(zip(st, st[1:])):
+            ok = k >= 2 and ND[k - 1][2] > ND[k - 2][0]
+            for q in range(a, b):
+                cho_phep[q] = ok
     n = len(bars); trades = []
     wave = None; setup = None; trade = None
     for k in range(1, n - 1):
@@ -176,6 +187,8 @@ def run(bars, side, spread=0.3, hard_buf=3.0, diag=None, khoa=None, khoa_song=Fa
                 trade = None; setup = None
             continue
         if wave is None or wave["done"] or scan is not None or mode != "UP":
+            continue
+        if setup is None and not cho_phep[j]:
             continue
         # ---- chọn vùng
         if setup is None:
@@ -266,6 +279,7 @@ def main():
     ap.add_argument("--khung", default="M1", choices=["M1", "M5", "M15"])
     ap.add_argument("--spread", type=float, default=0.3)
     ap.add_argument("--out")
+    ap.add_argument("--khong-loc-ngay", action="store_true", help="tắt lọc xu hướng theo nến ngày (hôm qua so với hôm kia)")
     ap.add_argument("--diem-vao", default="chan_rau", choices=["chan_rau", "nua_rau"],
                     help="chan_rau: low của nến tạo (xác nhận) đáy; nua_rau: 1/2 râu dưới nến thấp nhất (cách cũ)")
     a = ap.parse_args()
@@ -274,7 +288,7 @@ def main():
         bars = bt.resample(bars, 5 if a.khung == "M5" else 15)
     diag = {}; trades = []
     for side, A in (("BUY", bars), ("SELL", bt.neg(bars))):
-        trades += run(A, side, a.spread, diag=diag, diem_vao=a.diem_vao)
+        trades += run(A, side, a.spread, diag=diag, diem_vao=a.diem_vao, loc_ngay=not a.khong_loc_ngay)
     trades.sort(key=lambda t: t["t_in"])
     print("Phễu:", ", ".join(f"{k}={v}" for k, v in sorted(diag.items())))
     print(bt.stats(trades))

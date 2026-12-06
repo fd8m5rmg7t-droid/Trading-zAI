@@ -232,3 +232,14 @@ SL cứng 4687.16, TP1 4717.20 → TP2, **+3.43R** – đúng như người dùn
 | M15 | 2025 | 94 | 21/50/23 | +55.4R | −4.8R | +30.1R | +42.9R | +62.2R |
 | M15 | 2026 | 85 | 10/39/36 | +7.9R | −7.9R | −14.0R | +0.4R | +13.3R |
 - Điểm vào cao hơn → khớp nhiều lệnh hơn (M15 +26/+16 lệnh) nhưng rủi ro mỗi lệnh lớn hơn, nhiều lệnh hòa → tổng R giảm. Chạy cách cũ: `--diem-vao nua_rau`.
+
+## Lần 22 – lọc theo nến NGÀY: đóng cửa hôm qua > đỉnh hôm kia → chỉ BUY; < đáy → chỉ SELL; nằm trong → sideway, không giao dịch (06/12)
+Điểm vào = chân râu nến tạo đáy (Lần 21). Cột "1/2 râu" = cùng bộ lọc nhưng điểm vào cách cũ.
+
+| Khung | Năm | Lệnh | Thắng/Thua/Hòa | Tổng (0.3) | Sụt giảm | Bỏ 3 lệnh lãi lớn nhất | Chi phí 1.0 | 1/2 râu | Lần 21 (không lọc) |
+|---|---|---|---|---|---|---|---|---|---|
+| M1 | 2025 | 221 | 24/184/13 | −3.1R | −16.0R | −16.2R | −43.2R | −0.4R (187) | −7.3R (1006) |
+| M1 | 2026 | 199 | 22/144/33 | +24.5R | −15.0R | −12.0R | −6.0R | +14.1R (157) | +11.1R (804) |
+| M15 | 2025 | 25 | 7/10/8 | +19.2R | −2.6R | +1.7R | +16.1R | +11.5R (17) | +55.4R (94) |
+| M15 | 2026 | 19 | 1/11/7 | −0.9R | −8.3R | −10.5R | −2.3R | +2.0R (14) | +7.9R (85) |
+- Khoảng 51% số ngày là sideway (không giao dịch); số lệnh M15 còn ~1/4. Mẫu quá nhỏ (19–25 lệnh/năm) để kết luận.

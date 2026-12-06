@@ -60,6 +60,15 @@ Ví dụ chart thật: `examples/01-dinh-day-xauusd-h4.jpg`
   - Xu hướng tăng: đỉnh theo dõi bằng quy tắc phá vỡ. Đáy = điểm thấp nhất giữa hai đỉnh.
   - Xu hướng giảm: đáy theo dõi bằng quy tắc phá vỡ. Đỉnh = điểm cao nhất giữa hai đáy.
 
+**Lọc xu hướng theo NẾN NGÀY (D1) – đã xác nhận 2026-12-06:**
+- So **giá đóng cửa nến ngày hôm qua** với **râu (đỉnh/đáy) nến ngày hôm kia**:
+  - Đóng cửa **cao hơn đỉnh** hôm kia → hôm nay xu hướng **TĂNG** → chỉ BUY.
+  - Đóng cửa **thấp hơn đáy** hôm kia → hôm nay xu hướng **GIẢM** → chỉ SELL.
+  - Đóng cửa **nằm trong râu** hôm kia (không vượt đỉnh, không thủng đáy) → **SIDEWAY → không giao dịch cả ngày**.
+- Không cần xét thứ tự 4 điểm râu ở khung nhỏ (ý tưởng ở `examples/46`, `examples/47` đã bỏ).
+- Ngày giao dịch = tách theo khoảng nghỉ cuối ngày (như phần còn lại của bộ máy). Code: `tools/vao_lenh_uu_tien.py` (`loc_ngay`).
+- Dùng THÊM, không thay cách xác định xu hướng M15 trong ngày (mục dưới) – lệnh phải cùng chiều cả hai.
+
 **Xác định xu hướng ĐẦU NGÀY từ nến đóng cửa ngày hôm trước (đã xác nhận, xem `examples/34-xac-dinh-xu-huong-tu-gia-dong-cua.png`):**
 - Mỗi ngày giao dịch, bắt đầu tìm xu hướng lại từ **nến đóng cửa của ngày hôm trước**.
 - **Giá đi xuống hay đi lên trước:** cây nến xác nhận đầu tiên sau nến đóng cửa ngày trước là nến đóng cửa dưới low nến trước → **đi xuống**; đóng cửa trên high nến trước → **đi lên**.
