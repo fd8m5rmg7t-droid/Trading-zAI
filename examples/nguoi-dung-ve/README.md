@@ -41,3 +41,11 @@ Người dùng vẽ đường giá (xanh) bên trong 2 nến cuối hôm qua (n�
 xu hướng trong khung nhỏ". Cách Claude hiểu (CHỜ XÁC NHẬN): 4 điểm râu (cao/thấp của 2 nến) xếp theo thứ tự thời gian xem ở khung nhỏ (M1)
 → thành 2 đỉnh + 2 đáy. A: đáy nến trước → đỉnh nến trước → đáy nến đóng cửa (cao hơn) → đỉnh nến đóng cửa (cao hơn) = TĂNG.
 B: đỉnh nến trước → đáy nến trước → đỉnh nến đóng cửa (thấp hơn) → đáy nến đóng cửa (thấp hơn) = GIẢM.
+
+## ngay-2026-06-16-xu-huong.png (06/12/2026)
+Người dùng tự vẽ xu hướng ngày 16/06/2026 (XAUUSD M15) trên biểu đồ trống (`tools/ve_ngay_trong.py`).
+Đường zigzag của người dùng: đáy ~2 → đỉnh ~8 → đáy ~11 → đỉnh 13 → đáy ~18 → đỉnh ~25 → đáy ~34 → đỉnh 45 → đáy 46
+→ đỉnh 53 → đáy 55 → đỉnh 61 → hồi xuống đáy ~67 rồi móc lên.
+So với bộ máy: đỉnh/đáy KHỚP gần như hoàn toàn (B2, T7, B10, T13, B17, T24, B33, T45, B46, T53, B55, T60; lệch 1 nến do vẽ tay).
+Bộ máy xác nhận TĂNG ở nến 20, giữ TĂNG cả ngày; sóng cuối 33→60 (50% = 4334), hồi về 4313.0 ở nến 67 (râu quét đáy 33 = 4313.1, thân không đóng dưới).
+Bộ máy không có lệnh: đáy xác nhận ở nến 72, điểm vào = chân râu nến 72 (4321.8), giá không quay lại khớp.
