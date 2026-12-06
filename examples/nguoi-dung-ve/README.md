@@ -55,3 +55,11 @@ Bộ máy không có lệnh: đáy xác nhận ở nến 72, điểm vào = châ
 - Ghi chú "Liquidity" chỉ vào đáy 46 và đáy 55: hai đáy nông (pha hồi chưa tới 50%) = thanh khoản, không phải đáy cấu trúc.
 - Ghi chú "Hồi về lại thì lại order flow còn thiếu" ở nhịp giảm 61→67: giá hồi về vùng discount của order flow thiếu để hoàn thành nó.
 → Khớp với bộ máy (mốc cấu trúc giữ ở đáy 33, đáy 46/55 là thanh khoản, 50% = 4334, giá hồi về 4313).
+
+## ngay-2026-09-10-xu-huong.png (06/12/2026) – ngày đổi chiều
+Người dùng vẽ: đáy ~10 → đỉnh ~20 → đáy 27 → đỉnh 33 (tăng) → "PHÁ XU HƯỚNG" khi thân nến 43 đóng dưới đáy 27 (vùng đáy 27/39/42 khoanh lại)
+→ đáy 47 → đỉnh 50 ghi "Liquidity" → đáy 52 → đỉnh 55 → đáy 59 (râu 4323.9) → hồi lên 64 → giảm tiếp.
+Đường ngang ~4377 (khoảng nến 57) ghi "POI quan trọng"; giá hồi lên 63–66 (cao 4373–4375.7) rồi giảm tiếp về 4315.
+So với bộ máy: đỉnh/đáy khớp (B9, T13/T21, B27, T33, B47, T50, B53, T55, B59).
+KHÁC: bộ máy coi nến 43 chỉ là "dấu hiệu đảo chiều → chưa rõ xu hướng", tới nến 54 mới xác nhận GIẢM. Đang hỏi người dùng.
+Lọc nến ngày = SIDEWAY → bộ máy không giao dịch ngày này.
